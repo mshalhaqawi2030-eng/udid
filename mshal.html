@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UDIDأبحث بأستخدام رقم</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            margin-top: 50px;
+        }
+        input[type="text"] {
+            padding: 10px;
+            width: 300px;
+            margin: 10px 0;
+            font-size: 16px;
+        }
+        button {
+            padding: 10px 20px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+        .result {
+            margin-top: 20px;
+            font-size: 18px;
+            font-weight: bold;
+        }
+        .message {
+            margin-top: 30px;
+            font-size: 16px;
+            color: #555;
+            text-align: center;
+            padding: 20px;
+            border-top: 2px solid #ccc;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>UDIDأبحث بأستخدام رقم</h1>
+    <input type="text" id="udidInput" placeholder="UDIDأدخل هنا رقم">
+    <button onclick="searchUDID()">بحث</button>
+
+    <div class="result" id="result"></div>
+
+    <div class="message">
+        <p>عزيزي العميل،</p>
+        <p>نعتذر لكم عن أي تأخير أو إزعاج قد واجهتموه، ونتفهم تمامًا مشاعركم. نود توضيح أنه ليس لنا قدرة أو سلطة في هذا الشأن، بل هو نتيجة لسياسة شركة أبل والتي أثرت على جميع المتاجر. للأسف، قد تعرضنا لعدة حملات إغلاق للشهادات والمتاجر على مستوى جميع المتاجر، حيث تم إغلاق الحسابات لأربع مرات متتالية.</p>
+        <p>لقد حاولنا جاهدين تعويض جميع العملاء بلا استثناء عن هذه المشكلة وتقديم الخدمات بشكل مجاني وفقًا للسياسات والشروط المتبعة، ورغم أنه لا يوجد ضمان حظر أو تعويض في مثل هذه الحالات، إلا أن من باب الإحسان والتقدير، سنواصل جهودنا لتعويضكم، بإذن الله.</p>
+        <p>نؤكد لكم أن جميع العملاء قد تم تعويضهم، مع العلم أن المتبقي فقط حوالي 190 عميلًا من أصل أكثر من 4000 مشترك، ونحن نعمل بجد واجتهاد لتلبية احتياجاتكم وتقديم الأفضل لكم.</p>
+        <p>ندعوكم لتحمل الصبر، علمًا بأن الموقع الذي يمكنكم زيارته يوضح مدة الانتظار المتوقعة، لكن يجب عليكم إضافة 3 أيام إضافية للانتظار لضمان التفعيل.</p>
+        <p>مرة أخرى، نكرر اعتذارنا لكم عن أي تأخير، ونحن ملتزمون بمواصلة جهودنا لتعويضكم ورضاكم.</p>
+        <p>شاكرين لكم تفهمكم وصبركم.</p>
+        <p>مع أطيب التحيات،</p>
+        <p><strong>Mshal Store</strong></p>
+    </div>
+
+    <script>
+        // البيانات التي تم توفيرها (مختصر مثال)
+        const data = [
+            { name: "a2", udid: "00008140-000C09CA2ED8801C", status: "Processing" },
+            { name: "test", udid: "00008027-0006050414E8002E", status: "Ineligible for 30 days" },
+            { name: "عبدالله", udid: "00008140-0004143A0193001C", status: "Ineligible for 30 days" },
+            { name: "عمر نبيل", udid: "7e51dec7908e6e0d5d211869a263214337f2ac59", status: "Ineligible for 14 days" },
+            { name: "ابوترگي عبدان الشراري", udid: "00008101-001155940EFA001E", status: "Ineligible for 30 days" },
+            { name: "نايف العتيبي", udid: "00008130-000904861AF2001C", status: "Ineligible for 30 days" },
+            // يمكنك إضافة المزيد من البيانات هنا
+        ];
+
+        function searchUDID() {
+            const udid = document.getElementById("udidInput").value;
+            const resultDiv = document.getElementById("result");
+
+            // البحث في البيانات
+            const user = data.find(item => item.udid === udid);
+
+            if (user) {
+                resultDiv.innerHTML = `
+                    <p>اسم الحساب: ${user.name}</p>
+                    <p>الحالة: ${user.status}</p>
+                `;
+            } else {
+                resultDiv.innerHTML = "لم يتم العثور على الحساب مع هذا الرقم.";
+            }
+        }
+    </script>
+
+</body>
+</html>
